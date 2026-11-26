@@ -10,6 +10,30 @@
   <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License" />
 </p>
 
+<p align="center">
+  <a href="https://shop-billing-flame.vercel.app" target="_blank">
+    <img src="https://img.shields.io/badge/Live_Demo-shop--billing--flame.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" />
+  </a>
+  <a href="https://shop-billing-api-ahvm.onrender.com" target="_blank">
+    <img src="https://img.shields.io/badge/Backend_API-shop--billing--api--ahvm.onrender.com-46E3B7?style=for-the-badge&logo=render&logoColor=white" alt="Backend API" />
+  </a>
+  <a href="https://github.com/Dipesh6566/Shop-Billing" target="_blank">
+    <img src="https://img.shields.io/badge/GitHub_Repo-Dipesh6566%2FShop--Billing-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repo" />
+  </a>
+</p>
+
+---
+
+## 🔗 Live Deployments & Repository
+
+| Service | Link |
+|---|---|
+| 🌐 **Live Web Application (Vercel)** | [https://shop-billing-flame.vercel.app](https://shop-billing-flame.vercel.app) |
+| ⚙️ **Backend REST API (Render)** | [https://shop-billing-api-ahvm.onrender.com](https://shop-billing-api-ahvm.onrender.com) |
+| 💻 **GitHub Repository** | [https://github.com/Dipesh6566/Shop-Billing](https://github.com/Dipesh6566/Shop-Billing) |
+
+> 💡 **Notice**: Because the backend is hosted on Render's free tier, it spins down after 15 minutes of inactivity. The first request may take around **40–50 seconds** to wake up the server. Subsequent requests will be fast and responsive.
+
 ---
 
 ## 🌟 Overview
@@ -145,8 +169,8 @@ Before running the application, make sure you have:
 ### 📥 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/shop-billing.git
-cd shop-billing
+git clone https://github.com/Dipesh6566/Shop-Billing.git
+cd Shop-Billing
 ```
 
 ---
@@ -292,6 +316,96 @@ All protected endpoints require the HTTP Header:
 | View All Historical Bills | ✅ | ❌ |
 | View Personal Bills History | ✅ | ✅ |
 | Print Customer Receipts | ✅ | ✅ |
+
+---
+
+## 🚀 100% Free Cloud Deployment Guide
+
+Follow this step-by-step guide to deploy your full-stack app online for free:
+
+```
+[ MongoDB Atlas ] (Cloud Database)
+        ▲
+        │ MONGO_URI
+        ▼
+[ Render Web Service ] (Backend: Node/Express)  ◄─── VITE_API_URL ───►  [ Vercel ] (Frontend: React)
+```
+
+---
+
+### Step 1: Set Up Free Cloud Database (MongoDB Atlas)
+
+1. Go to [mongodb.com/cloud/atlas](https://www.mongodb.com/cloud/atlas) and sign up for a free account.
+2. Create a new project and build a **M0 Free Shared Cluster**.
+3. **Database Access**:
+   - Go to **Database Access** $\rightarrow$ **Add New Database User**.
+   - Create a username and password (e.g. `shopadmin` / `YourSecurePassword123`).
+   - Give role: **Read and write to any database**.
+4. **Network Access (Crucial)**:
+   - Go to **Network Access** $\rightarrow$ **Add IP Address**.
+   - Click **Allow Access from Anywhere** (`0.0.0.0/0`) so Render can connect to it.
+5. **Get Connection String**:
+   - Go to **Clusters** $\rightarrow$ Click **Connect** $\rightarrow$ **Drivers**.
+   - Copy your connection string:
+     ```text
+     mongodb+srv://shopadmin:<password>@cluster0.xxxxx.mongodb.net/shop_billing?retryWrites=true&w=majority
+     ```
+   - Replace `<password>` with your database user password and replace the database name with `shop_billing`.
+
+---
+
+### Step 2: Deploy Backend to Render (Free)
+
+1. Push this entire project repository to your GitHub account.
+2. Sign up / Log in to [render.com](https://render.com).
+3. Click **New +** $\rightarrow$ **Web Service**.
+4. Connect your GitHub repository.
+5. Configure the service settings:
+   - **Name**: `shopflow-backend` (or your preferred name)
+   - **Region**: Choose the closest region to you (e.g., Singapore, Oregon, Frankfurt)
+   - **Root Directory**: `server` ⚠️ *(Very important!)*
+   - **Environment**: `Node`
+   - **Build Command**: `npm install`
+   - **Start Command**: `node server.js`
+   - **Instance Type**: `Free`
+6. Scroll down to **Environment Variables** and add:
+   - `PORT`: `5000`
+   - `MONGO_URI`: *(Paste your MongoDB Atlas connection string from Step 1)*
+   - `JWT_SECRET`: *(A long random secret string, e.g. `shopflow_jwt_secret_render_production_2026`)*
+   - `CLIENT_URL`: `https://*.vercel.app` *(or add your exact Vercel URL once generated)*
+7. Click **Create Web Service**.
+8. Wait for Render to build and deploy. Once live, copy your Render URL:
+   `https://shopflow-backend.onrender.com`
+   *(Test it by opening it in your browser: you will see `{"status":"online","message":"ShopFlow Billing Backend API is running"}`)*.
+
+---
+
+### Step 3: Deploy Frontend to Vercel (Free)
+
+1. Sign up / Log in to [vercel.com](https://vercel.com).
+2. Click **Add New...** $\rightarrow$ **Project**.
+3. Import your GitHub repository.
+4. In the configuration window:
+   - **Framework Preset**: `Vite`
+   - **Root Directory**: Click **Edit** and select `client` ⚠️ *(Very important!)*
+5. Open the **Environment Variables** section and add:
+   - **Key**: `VITE_API_URL`
+   - **Value**: `https://your-render-backend-name.onrender.com/api`
+   *(⚠️ Do not forget the `/api` at the end!)*
+6. Click **Deploy**.
+7. In ~60 seconds, your site will be live at `https://your-project.vercel.app`!
+
+---
+
+### ⚠️ Two Important Traps to Keep in Mind
+
+1. **CORS Configuration**:
+   - The backend's CORS is pre-configured to accept requests from all `*.vercel.app` subdomains as well as custom `CLIENT_URL` values. If you ever purchase a custom domain (e.g. `myshop.com`), simply add `CLIENT_URL=https://myshop.com` to your Render Environment Variables.
+
+2. **Render Free Tier Spin-Down ("Sleeping")**:
+   - Free services on Render automatically go to sleep after **15 minutes of inactivity** to conserve resources.
+   - When someone visits your website for the first time in a while, the very first API request will wake the server up, which takes **about 40 to 50 seconds**.
+   - **Pro Tip**: Open your site or ping your Render URL 2 minutes before demonstrating or presenting the project to anyone so it is fully warm and responsive!
 
 ---
 
